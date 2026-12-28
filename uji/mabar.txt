@@ -1,0 +1,4 @@
+A: 9XYFU
+B: 9XYFU
+kursi: Yoga Host · Kamu Nabila   Komputer Komputer
+selesai [(55, 55, 10, True), (55, 55, 10, True)] SAMA

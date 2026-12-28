@@ -1,0 +1,40 @@
+12-28 09:46:27.743  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/game.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.743  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/aset.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.795   524  1890 I ImeTracker: com.vnxy.rajakota.test:18352a1e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 09:46:27.795   524  1890 I ImeTracker: com.vnxy.rajakota.test:18352a1e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three/addons/environments/RoomEnvironment.js\" matches with \"three/addons/\" and is mapped to https://app.rajakota.local/vendor/jsm/environments/RoomEnvironment.js"
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three/addons/geometries/RoundedBoxGeometry.js\" matches with \"three/addons/\" and is mapped to https://app.rajakota.local/vendor/jsm/geometries/RoundedBoxGeometry.js"
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/models.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/more.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/data.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/aset.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/data.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/world.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/ui.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/room.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three/addons/loaders/GLTFLoader.js\" matches with \"three/addons/\" and is mapped to https://app.rajakota.local/vendor/jsm/loaders/GLTFLoader.js"
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three/addons/utils/SkeletonUtils.js\" matches with \"three/addons/\" and is mapped to https://app.rajakota.local/vendor/jsm/utils/SkeletonUtils.js"
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/data.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.798  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/sambungan.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.809  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.vnxy.rajakota.test fieldId=0 fieldName=null extras=null}, false)
+12-28 09:46:27.886  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/data.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.886  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/world.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.886  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/game.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.886  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/room.js\" matches with no entries and thus is not mapped."
+12-28 09:46:27.886  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/sambungan.js\" matches with no entries and thus is not mapped."
+12-28 09:46:28.161  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.163  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.165  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.165  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.165  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/models.js\" matches with no entries and thus is not mapped."
+12-28 09:46:28.166  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/sambungan.js\" matches with no entries and thus is not mapped."
+12-28 09:46:28.166  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/src/data.js\" matches with no entries and thus is not mapped."
+12-28 09:46:28.166  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.166  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"https://app.rajakota.local/vendor/jsm/utils/BufferGeometryUtils.js\" matches with no entries and thus is not mapped."
+12-28 09:46:28.166  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:28.500  3303  3394 I chromium: [INFO:modulator_impl_base.cc(135)] "Import Map: \"three\" matches with \"three\" and is mapped to https://app.rajakota.local/vendor/three.js"
+12-28 09:46:29.030  3183  3183 I chromium: [INFO:CONSOLE(0)] "Access to fetch at 'https://yogasetiawanxsaintz.github.io/monopoli-3d/models/daftar.json?t=1798451188606' from origin 'https://app.rajakota.local' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", source: https://app.rajakota.local/index.html (0)
+12-28 09:46:36.117  1460  2418 I BlockstoreStorage: Clearing Blockstore Data for package com.vnxy.rajakota.test [CONTEXT service_id=258 ]
+12-28 09:46:36.893  1412  4141 I FontLog : Package com.vnxy.rajakota.test has no metadata [CONTEXT service_id=132 ]
+12-28 09:46:53.745  3183  3190 I y.rajakota.test: Background concurrent copying GC freed 47251(2446KB) AllocSpace objects, 7(332KB) LOS objects, 49% free, 2688KB/5376KB, paused 259us,15us total 161.361ms
