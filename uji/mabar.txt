@@ -1,4 +1,6 @@
-A: 9XYFU
-B: 9XYFU
+A: V65G4
+B: V65G4
 kursi: Yoga Host · Kamu Nabila   Komputer Komputer
-selesai [(55, 55, 10, True), (55, 55, 10, True)] SAMA
+gema server: True
+Menang! 1 Yoga $1.520 2 Raka $1.490 3 Nala $1.490 4 Nabila Menyerah {"w":1,"l":0,"id":["HEXERPX4"]}
+Kalah 1 Yoga $1.520 2 Raka $1.490 3 Nala $1.490 4 Nabila Menyerah {"w":0,"l":1,"id":["HEXERPX4"]}
