@@ -14,12 +14,10 @@ async def main():
   await B.fill('#rk',code);await B.click('[data-v=rjoin]');await B.wait_for_selector('.kode strong, .galat');print('B:',await B.inner_text('.kode strong, .galat'));await A.wait_for_timeout(1500);print('kursi:',(await A.inner_text('.kursi')).replace('\n',' '))
   await A.click('[data-rmax="10"]');await A.click('[data-v=rstart]')
   for g in G:await g.wait_for_function("()=>__t.G.S");await g.evaluate(AUTO)
-  for i in range(2400):
-   s=[json.loads(await g.evaluate(ST) or 'null') for g in G]
-   if all(x and x['rank'] for x in s):break
-   await asyncio.sleep(.2)
-  await asyncio.sleep(3);s=[json.loads(await g.evaluate(ST) or 'null') for g in G]
-  print('selesai',[(x['n'],x['c'],x['round'],x['rank']) for x in s],'SAMA' if s[0]['st']==s[1]['st'] else 'BEDA')
+  await asyncio.sleep(12);print('gema server:',await A.evaluate("()=>Date.now()-__t.room.R.echo<7000&&__t.room.R.echo>0"))
+  await B.evaluate("()=>document.querySelector('[data-sur]').click()");await B.click('#peek [data-v=y]')
+  for g in G:
+   await g.wait_for_selector('.rank');print(await g.inner_text('#modal h2'),(await g.inner_text('.rank')).replace('\n',' '),await g.evaluate("()=>localStorage.getItem('rk-rekor')"))
   await A.evaluate("()=>__t.sc.draw()");await A.screenshot(path='uji/mabar.png');await b.close()
 try:asyncio.run(main())
 finally:srv.kill()

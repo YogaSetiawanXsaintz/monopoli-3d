@@ -7,19 +7,19 @@ export class B{
  add(geo,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){
   const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz));
   return this.raw(geo,c,m)}
- raw(geo,c,m){const g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(m);this.g.push([g,new THREE.Color(c)]);return this}
+ raw(geo,c,m){const g=geo;g.applyMatrix4(m);this.g.push([g,new THREE.Color(c)]);return this}
  box(w,h,d,c,x=0,y=0,z=0,ry=0){return this.add(new THREE.BoxGeometry(w,h,d),c,x,y+h/2,z,0,ry)}
  cyl(a,b,h,c,x=0,y=0,z=0,s=12,ry=0){return this.add(new THREE.CylinderGeometry(a,b,h,s),c,x,y+h/2,z,0,ry)}
- sph(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1,rz=0){return this.add(new THREE.SphereGeometry(r,14,10),c,x,y,z,0,0,rz,sx,sy,sz)}
+ sph(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1,rz=0){return this.add(new THREE.SphereGeometry(r,...(this.q||[14,10])),c,x,y,z,0,0,rz,sx,sy,sz)}
  dome(r,c,x,y,z,sy=1){return this.add(new THREE.SphereGeometry(r,14,7,0,6.3,0,1.571),c,x,y,z,0,0,0,1,sy,1)}
  tor(r,t,c,x,y,z,rx=0,ry=0,arc=6.2832){return this.add(new THREE.TorusGeometry(r,t,6,18,arc),c,x,y,z,rx,ry)}
  rod(a,b,r,c,r2=r){const p=new THREE.Vector3(...a),q=new THREE.Vector3(...b),d=q.clone().sub(p);
   return this.raw(new THREE.CylinderGeometry(r2,r,d.length(),7),c,new THREE.Matrix4().compose(p.add(q).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(Y,d.normalize()),new THREE.Vector3(1,1,1)))}
  palm(x,z,h=1,y=0){this.rod([x,y,z],[x+.1*h,y+h,z],.05,'#9c6b3f',.035);
   for(let i=0;i<6;i++){const a=i*1.047;this.add(new THREE.ConeGeometry(.1*h,.6*h,4),i%2?'#2f9e58':'#45b866',x+.1*h+Math.cos(a)*.24*h,y+h-.03,z+Math.sin(a)*.24*h,Math.sin(a)*1.85,0,-Math.cos(a)*1.85,1,1,.5)}return this}
- geo(){let n=0;for(const[g]of this.g)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
-  for(const[g,c]of this.g){P.set(g.attributes.position.array,o);N.set(g.attributes.normal.array,o);for(let i=0;i<g.attributes.position.array.length;i+=3){C[o+i]=c.r;C[o+i+1]=c.g;C[o+i+2]=c.b}o+=g.attributes.position.array.length}
-  const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(P,3));r.setAttribute('normal',new THREE.BufferAttribute(N,3));r.setAttribute('color',new THREE.BufferAttribute(C,3));return r}
+ geo(){let n=0,q=0;for(const[g]of this.g){n+=g.attributes.position.count;q+=g.index?g.index.count:g.attributes.position.count}const I=n>65535?new Uint32Array(q):new Uint16Array(q);let w=0;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
+  for(const[g,c]of this.g){const v0=o/3;if(g.index)for(const i of g.index.array)I[w++]=i+v0;else for(let i=0;i<g.attributes.position.count;i++)I[w++]=i+v0;P.set(g.attributes.position.array,o);N.set(g.attributes.normal.array,o);for(let i=0;i<g.attributes.position.array.length;i+=3){C[o+i]=c.r;C[o+i+1]=c.g;C[o+i+2]=c.b}o+=g.attributes.position.array.length}
+  const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(P,3));r.setAttribute('normal',new THREE.BufferAttribute(N,3));r.setAttribute('color',new THREE.BufferAttribute(C,3));r.setIndex(new THREE.BufferAttribute(I,1));r.userData.own=1;return r}
  mesh(){const m=new THREE.Mesh(this.geo(),MAT);m.castShadow=m.receiveShadow=true;return m}
 }
 const W='#fffaf0',ST='#c9b79c',GD='#ffc93c',GL='#8fd3e8';

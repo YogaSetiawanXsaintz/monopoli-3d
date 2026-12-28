@@ -1,13 +1,13 @@
 {
- "versi": "7d4291ff8e",
+ "versi": "ad050ec142",
  "model": {
   "karakter/nabila": {
    "file": "karakter/nabila.glb",
-   "v": "317532ae80"
+   "v": "3f95e32944"
   },
   "karakter/yoga": {
    "file": "karakter/yoga.glb",
-   "v": "356098577f"
+   "v": "67a6c72d1f"
   }
  }
 }

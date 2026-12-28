@@ -21,7 +21,7 @@ export const HERO={
  togi:{skin:'#ffdcb8',hair:'#c5622a',coat:'#3a5bd0',trim:'#ff5a7d',shirt:'#fff6d8',pants:'#7a4a2c',shoe:'#e8502f',hat:'cap',glass:1},
  mika:{skin:'#ffd9c0',hair:'#8a3f6b',coat:'#ff6fa5',trim:'#fff',shirt:'#fff7d6',pants:'#3f8fd6',shoe:'#fff',hat:'flower',long:1}};
 export function kid(o,mood='happy'){const b=new B(),I='#2b1a22';
- const S=(r,c,x,y,z,a=1,d=1,e=1,rx=0,ry=0,rz=0)=>b.add(new THREE.SphereGeometry(r,30,22),c,x,y,z,rx,ry,rz,a,d,e);
+ const S=(r,c,x,y,z,a=1,d=1,e=1,rx=0,ry=0,rz=0)=>b.add(new THREE.SphereGeometry(r,...(r<.13?[12,8]:r<.32?[18,13]:[28,20])),c,x,y,z,rx,ry,rz,a,d,e);
  for(const x of[-.2,.2]){S(.2,o.shoe,x,.14,.07,.95,.72,1.45);b.rod([x,.2,0],[x*.9,.75,0],.15,o.pants,.17)}
  S(.4,o.pants,0,.78,0,.95,.6,.78);S(.42,o.coat,0,1.1,0,1,1.05,.8);S(.3,o.shirt,0,1.12,.13,.62,1.15,.82);
  for(const x of[-1,1])b.rod([x*.19,.78,.29],[x*.2,1.4,.24],.04,o.trim);b.add(new THREE.TorusGeometry(.37,.05,10,26),o.trim,0,.82,0,1.571,0,0,1,.8,1);

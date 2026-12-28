@@ -25,7 +25,7 @@ label{display:block;font-weight:700;margin-top:10px}select,input:not([type=range
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal h3{grid-column:1/-1;background:var(--teal);color:#ffffff;padding:8px 14px;font-size:22px}.gal h3 small{font:700 16px "Baloo 2";margin-left:10px}.mini{display:grid;grid-template-columns:58px 1fr;gap:10px;background:#ffffff;padding:8px;align-items:center}.mini img{width:100%}.mini .txt b{font-size:16px}.mini .txt i{font-size:14px;margin:2px 0}.mini .amt{font-size:20px}
 .rules{padding-left:20px}.rules li{margin:8px 0}
 #screen{position:fixed;inset:0;display:grid;padding:14px;z-index:2;overflow:auto;pointer-events:none}#screen>*{pointer-events:auto}
-.menu{align-self:center;margin-left:clamp(0px,5vw,80px);width:min(400px,100%)}.logo{font-size:clamp(50px,8.4vw,92px);line-height:.86;color:#fffaf0;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;transform:rotate(-3deg);padding:8px 0 0 8px}.logo span{display:block}.logo span+span{color:var(--sun);margin-left:.35em}
+.menu{align-self:center;margin-left:clamp(0px,5vw,80px);width:min(400px,100%)}.logo{font-size:clamp(50px,8.4vw,92px);line-height:.86;color:#fffaf0;-webkit-text-stroke:12px var(--ink);transform:rotate(-3deg);padding:8px 0 0 8px}.logo span{display:block}.logo span+span{color:var(--sun);margin-left:.35em}
 .tag{display:inline-block;background:var(--ink);color:#ffffff;font-weight:700;padding:4px 14px;margin:18px 0 14px}.menu nav{display:grid;gap:12px}.menu .btn{text-align:left;font-size:20px;min-height:52px}
 .setup{place-self:center;width:min(780px,100%);max-height:none}.toks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}.toks button,.tabs button{border:3px solid #d9d3ea;background:#d9f0ff;border-radius:14px;padding:4px;line-height:1.1}.toks img{width:100%;aspect-ratio:1;display:block}.toks b{font-size:14px}.toks [aria-pressed=true]{border-color:var(--coral);background:var(--sun)}
 .tabs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.tabs button{display:flex;align-items:center;gap:6px;padding:2px 12px 2px 4px;font-weight:700;background:#ffffff}.tabs img{width:40px;height:40px}.tabs [aria-pressed=true]{border-color:var(--c)}
@@ -83,3 +83,12 @@ label{display:block;font-weight:700;margin-top:10px}select,input:not([type=range
 @media(max-width:760px) and (min-height:481px){.duo{grid-template-columns:1fr;gap:10px}.kursi{grid-template-columns:repeat(2,minmax(0,1fr))}.kursi li{min-height:124px}.kursi img{height:78px}.menu{padding-top:40px}.menu nav{gap:7px}.menu .btn{min-height:50px}.menu .btn.first{min-height:60px}}
 @media(max-height:480px){.menu:has(.btn:nth-child(6)) nav{grid-template-columns:1fr 1fr!important}.menu:has(.btn:nth-child(6)){width:430px}.menu:has(.btn:nth-child(6)) .btn{padding:0 14px 6px;gap:9px;line-height:1}.lobi{display:grid;grid-template-columns:220px 1fr;gap:4px 16px}.lobi .kode{grid-row:1/3}.lobi .kode strong{font-size:40px}.lobi>.row{grid-column:1/-1}.kursi{margin:0}.kursi li{min-height:96px}.kursi img{height:56px}}
 @media(max-height:480px){.setup{padding:12px 18px!important}.setup:has(.duo) .toks img{height:58px}.setup .duo{margin-top:4px;gap:16px}.setup label{margin-top:4px}.setup .row{margin-top:6px}.lobi .kode .btn{padding:4px 8px;font-size:14px}}
+
+/* Garis tepi logo = lapisan terpisah di belakang; WebView Android lama tidak mengenal paint-order pada teks */
+.logo{isolation:isolate}.logo i,.logo b{font:inherit}.logo i{position:absolute;z-index:0}.logo b{position:relative;z-index:1;-webkit-text-stroke:0}.logo img{position:relative;z-index:2}
+
+/* Menyerah & pilihan gambar */
+.btn.merah{background:#e0402c;color:#fff;box-shadow:inset 0 3px 0 #ffffff50,0 5px 0 #9c2415}
+.nyerah{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:6px 0 4px;padding:4px 12px;border:0;border-radius:10px;background:#e0402c;color:#fff;font:400 17px "Lilita One",system-ui}.nyerah svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gfx{margin-top:14px;font-weight:700}.gfx .seg{margin-top:4px}.gfx .seg button{flex:1;padding:0 8px}
+#ps .off{white-space:nowrap;margin:0}
