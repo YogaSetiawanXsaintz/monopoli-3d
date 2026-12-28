@@ -1,0 +1,85 @@
+name: Terbitkan Raja Kota
+# Setiap file yang masuk ke main: situs diperbarui dan APK TEST baru dibuat.
+# APK resmi hanya dibuat bila isi android/rilis.txt = versi di package.json dan Secrets
+# SIGNING_KEYSTORE_BASE64 + SIGNING_PASSWORD sudah diisi (alias kunci: rajakota).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: terbit, cancel-in-progress: false}
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: node tools/semua.mjs && node tools/daftar.mjs && node tools/rakit.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: situs, path: _site, include-hidden-files: true}
+  situs:
+    needs: rakit
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: situs, path: _site}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _site}
+      - id: d
+        uses: actions/deploy-pages@v4
+  apk:
+    needs: rakit
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {java-version: '17', distribution: temurin}
+      - uses: actions/download-artifact@v4
+        with: {name: situs, path: android/app/src/main/assets/www}
+      - name: Tentukan versi
+        env:
+          KUNCI: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          V=$(jq -r .version package.json); echo "V=$V" >> "$GITHUB_ENV"
+          git log -1 --pretty=%s > catatan.txt
+          if [ "$(tr -d '[:space:]' < android/rilis.txt)" = "$V" ]; then
+            if [ -z "$KUNCI" ] || [ -z "$SIGNING_PASSWORD" ]; then echo "::warning::Secrets kunci belum diisi, rilis resmi dilewati"
+            elif gh release view "v$V" >/dev/null 2>&1; then echo "Rilis resmi $V sudah ada"
+            else echo "$KUNCI" | base64 -d > "$RUNNER_TEMP/kunci.p12"; echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/kunci.p12" >> "$GITHUB_ENV"; echo "RESMI=1" >> "$GITHUB_ENV"; fi
+          fi
+      - name: Buat APK TEST
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          env -u SIGNING_KEYSTORE_FILE ./gradlew --no-daemon -q assembleUjiRelease
+          cp app/build/outputs/apk/uji/release/app-uji-release.apk ../Raja-Kota-TEST.apk
+      - name: Buat APK resmi
+        if: env.RESMI == '1'
+        working-directory: android
+        env: {SIGNING_PASSWORD: "${{ secrets.SIGNING_PASSWORD }}"}
+        run: |
+          ./gradlew --no-daemon -q assembleResmiRelease
+          cp app/build/outputs/apk/resmi/release/app-resmi-release.apk ../Raja-Kota.apk
+      - name: Periksa APK
+        run: |
+          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for f in Raja-Kota*.apk; do "$T/apksigner" verify --print-certs "$f" | grep -E "DN|SHA-256"; "$T/aapt2" dump badging "$f" | grep -E "^package|^application-label:|dkVersion"; unzip -l "$f" | grep -E "www/(index.html|vendor/three.js|models/)"; ls -l "$f"; done
+      - name: Terbitkan
+        if: github.ref == 'refs/heads/main'
+        run: |
+          gh release create "uji-$V.$VERSION_CODE" Raja-Kota-TEST.apk --target "$GITHUB_SHA" --prerelease --title "TEST $V.$VERSION_CODE" --notes-file catatan.txt
+          if [ "$RESMI" = 1 ]; then gh release create "v$V" Raja-Kota.apk --target "$GITHUB_SHA" --latest --title "Raja Kota $V" --notes-file catatan.txt; fi
+          git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          B="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"; I="$RUNNER_TEMP/info"
+          git clone -q --depth 1 -b info "$B" "$I" 2>/dev/null || { git init -q -b info "$I"; git -C "$I" remote add origin "$B"; }
+          tulis() { jq -n --argjson code "$VERSION_CODE" --arg name "$V.$VERSION_CODE" --argjson size "$(stat -c %s "$2")" --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$3/$2" '{code:$code,name:$name,size:$size,url:$url}' > "$I/$1.json"; }
+          tulis uji Raja-Kota-TEST.apk "uji-$V.$VERSION_CODE"; if [ "$RESMI" = 1 ]; then tulis resmi Raja-Kota.apk "v$V"; fi
+          cd "$I" && git add -A && git commit -qm "Info $V.$VERSION_CODE" && git push -q origin info

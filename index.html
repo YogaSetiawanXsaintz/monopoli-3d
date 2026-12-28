@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raja Kota</title>
+<meta name="claude:search" content="Raja Kota is an original 3D property trading board game set in a sunny canal city. Players pick a character, roll dice, buy 28 countries, build houses and resorts, draw Dana Umum (Community Fund) and Kesempatan (Chance) cards, and go to jail. Play against the computer or pass and play, in Indonesian or English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lilita+One&display=swap"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><ul id="ps" class="pl"></ul><div id="rd" class="pl"></div><div id="log" class="pl" role="status"></div>
+<div id="tl"><button id="lg" aria-label="Bahasa / Language"></button>
+<button id="cm" class="pl" aria-label="Kamera / Camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<button id="fs" class="pl" aria-label="Kecepatan / Speed">1×</button>
+<button id="sn" aria-label="Suara / Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>
+<button id="hm" class="pl" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div id="bar" class="pl"></div></div>
+<main id="screen" hidden></main><div id="modal" hidden></div><div id="peek" hidden></div>
+<div id="load"><h1>Raja Kota</h1><p id="ld">Menyiapkan kota…</p></div>
+<script type="module" src="src/main.js"></script></body></html>
