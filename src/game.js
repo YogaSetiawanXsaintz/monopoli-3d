@@ -22,16 +22,19 @@ const save=()=>{if(!NET)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 export const saved=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.players?s:null}catch{return null}};
 const clear=()=>{if(NET)room.forget();else try{localStorage.removeItem(KEY)}catch{}};
 export const stop=()=>{run++;S=null;NET=null};
-export function startRoom(){NET=null;run++;const g=room.R.g;NET=room.session();begin0(g.ps,g.max)}
+export function startRoom(){NET=null;run++;const g=room.R.g;NET=room.session();NET.quit=quitter;NET.isOut(k=>!!S?.players[k]?.out);begin0(g.ps,g.max)}
 export function start(players,max){NET=null;begin0(players,max)}
 function begin0(players,max){S={players:players.map(p=>({cash:START_CASH,pos:0,jail:0,free:0,out:false,...p})),own:{},turn:0,round:1,max,pot:0,fund:shuffle(FUND.length),chance:shuffle(CHANCE.length)};begin()}
 export function resume(s){NET=null;S=s;begin()}
 function begin(){const id=++run;sc.setPlayers(S.players);sync();sc.camMode(true);sc.look(S.players[S.turn].pos);sc.hideDice();loop(id).catch(e=>{if(e!='stop')throw e})}
 const ck=id=>{if(id!=run)throw'stop'};
 const nm=p=>p.name;
-async function loop(id){for(;;){const p=S.players[S.turn];if(!p.out){save();sync();await turn(p,S.turn,id);ck(id)}
+async function loop(id){for(;;){const p=S.players[S.turn];if(!p.out){save();sync();try{await turn(p,S.turn,id)}catch(e){if(e!='sur')throw e;ui.bar(null);sc.hideDice()}ck(id)}
  const alive=S.players.filter(p=>!p.out),hum=S.players.some(p=>!p.bot&&!p.out);let nx=S.turn;do{nx=(nx+1)%S.players.length;if(nx==0)S.round++}while(S.players[nx].out&&alive.length);S.turn=nx;
- if(alive.length<2||!hum||(S.max&&S.round>S.max)){clear();S.round=Math.min(S.round,S.max||S.round);const v=await ui.finish(S.players.map((p,k)=>({p,k,w:worth(k)})).sort((a,b)=>b.w-a.w));ck(id);const ps=S.players,mx=S.max;if(NET){if(v=='again'){stop();ui.roomLobby()}else ui.menu();return}if(v=='again')start(ps.map(({name,tok,col,bot})=>({name,tok,col,bot})),mx);else ui.menu();return}}}
+ if(S.win!=null||alive.length<2||!hum||(S.max&&S.round>S.max)){clear();if(NET)room.done();S.round=Math.min(S.round,S.max||S.round);const v=await ui.finish(S.players.map((p,k)=>({p,k,w:worth(k)})).sort((a,b)=>(b.k===S.win)-(a.k===S.win)||b.w-a.w));ck(id);const ps=S.players,mx=S.max;if(NET){if(v=='again'){stop();ui.roomLobby()}else ui.menu();return}if(v=='again')start(ps.map(({name,tok,col,bot})=>({name,tok,col,bot})),mx);else ui.menu();return}}}
+// pemain k menyerah / terlalu lama terputus. true = giliran ini dihentikan
+function quitter(k){const q=S.players[k];if(!q||q.bot||q.out)return false;for(const i of mine(k))delete S.own[i];q.cash=q.free=0;q.out=q.sur=true;sc.hideTok(k);snd('jail');ui.log(nm(q)+' '+t('sur'));
+ const hum=S.players.map((p,i)=>i).filter(i=>!S.players[i].bot&&!S.players[i].out),end=hum.length<2;if(hum.length==1)S.win=hum[0];sync();if(!end&&q.pid==NET.me)ui.gaveUp();return end||k==S.turn}
 async function turn(p,k,id){sc.look(p.pos);ui.banner(p);snd('turn');await sc.sleep(p.bot?700:400);ck(id);let dbl=0;
  if(p.bot){await botPlan(p,k,id);ck(id)}
  for(;;){let jailed=p.jail>0;
@@ -68,6 +71,7 @@ async function draw(p,k,kind,id){const deck=S[kind],all=kind=='fund'?FUND:CHANCE
  else if(c.to!=null){ui.hud();await go(p,k,(c.to-p.pos+TILES.length)%TILES.length,id);return land(p,k,id)}
  ui.hud()}
 async function pay(p,k,a,to,id){if(p.cash<a){if(p.bot)autoRaise(p,k,a);else await manage(p,k,a,id);ck(id)}
+ if(to!=null&&S.players[to].out)to=null; // penerima sudah menyerah
  if(p.cash>=a){p.cash-=a;if(to!=null)S.players[to].cash+=a;snd('pay');sync();return}
  // bangkrut
  for(const i of mine(k)){const o=S.own[i];p.cash+=o.lv*cost(i)/2;o.lv=0;if(to!=null)o.o=to;else delete S.own[i]}
